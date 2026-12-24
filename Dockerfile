@@ -1,4 +1,4 @@
-FROM golang:1.27-bookworm AS builder
+FROM golang:1.27-trixie AS builder
 
 ENV PROJECT=github.com/ripta/safron
 ENV CGO_ENABLED=0
@@ -11,7 +11,7 @@ COPY . .
 RUN go build -o /safron .
 
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 COPY --from=builder /safron /safron
 VOLUME ["/data"]
 EXPOSE 8080
